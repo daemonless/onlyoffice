@@ -1,11 +1,11 @@
 {
-  "generated": "2026-11-30T08:27:49Z",
+  "generated": "2026-11-30T10:25:21Z",
   "image": "onlyoffice",
   "tags": {
     "pkg": {
       "app_version": "9.4.0_4",
       "arch": "amd64",
-      "generated": "2026-11-30T08:25:36Z",
+      "generated": "2026-11-30T10:23:51Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -505,13 +505,6 @@
             ],
             "name": "glib",
             "version": "2.88.3,2"
-          },
-          {
-            "licenses": [
-              "GPLv3"
-            ],
-            "name": "gmake",
-            "version": "4.4.1"
           },
           {
             "licenses": [
@@ -1421,13 +1414,6 @@
           },
           {
             "licenses": [
-              "ART20"
-            ],
-            "name": "npm-node22",
-            "version": "12.0.2"
-          },
-          {
-            "licenses": [
               "LGPL21+"
             ],
             "name": "npth",
@@ -1865,11 +1851,6 @@
             "version": "8.56.0"
           },
           {
-            "name": "@gar/promise-retry",
-            "purl": "",
-            "version": "1.0.3"
-          },
-          {
             "name": "@humanwhocodes/config-array",
             "purl": "",
             "version": "0.11.14"
@@ -1883,16 +1864,6 @@
             "name": "@humanwhocodes/object-schema",
             "purl": "",
             "version": "2.0.2"
-          },
-          {
-            "name": "@isaacs/fs-minipass",
-            "purl": "",
-            "version": "4.0.1"
-          },
-          {
-            "name": "@isaacs/string-locale-compare",
-            "purl": "",
-            "version": "1.1.0"
           },
           {
             "name": "@mercadoeletronico/wopi-proof-validator",
@@ -1930,124 +1901,9 @@
             "version": "1.2.8"
           },
           {
-            "name": "@npmcli/agent",
-            "purl": "",
-            "version": "5.0.2"
-          },
-          {
-            "name": "@npmcli/arborist",
-            "purl": "",
-            "version": "10.0.2"
-          },
-          {
-            "name": "@npmcli/config",
-            "purl": "",
-            "version": "11.0.1"
-          },
-          {
-            "name": "@npmcli/fs",
-            "purl": "",
-            "version": "6.0.0"
-          },
-          {
-            "name": "@npmcli/git",
-            "purl": "",
-            "version": "8.0.0"
-          },
-          {
-            "name": "@npmcli/installed-package-contents",
-            "purl": "",
-            "version": "5.0.0"
-          },
-          {
-            "name": "@npmcli/map-workspaces",
-            "purl": "",
-            "version": "6.0.0"
-          },
-          {
-            "name": "@npmcli/metavuln-calculator",
-            "purl": "",
-            "version": "10.0.0"
-          },
-          {
-            "name": "@npmcli/name-from-folder",
-            "purl": "",
-            "version": "5.0.0"
-          },
-          {
-            "name": "@npmcli/node-gyp",
-            "purl": "",
-            "version": "6.0.0"
-          },
-          {
-            "name": "@npmcli/package-json",
-            "purl": "",
-            "version": "8.0.0"
-          },
-          {
-            "name": "@npmcli/promise-spawn",
-            "purl": "",
-            "version": "10.0.0"
-          },
-          {
-            "name": "@npmcli/query",
-            "purl": "",
-            "version": "5.0.0"
-          },
-          {
-            "name": "@npmcli/redact",
-            "purl": "",
-            "version": "5.0.0"
-          },
-          {
-            "name": "@npmcli/run-script",
-            "purl": "",
-            "version": "11.0.0"
-          },
-          {
             "name": "@paralleldrive/cuid2",
             "purl": "",
             "version": "2.2.2"
-          },
-          {
-            "name": "@sigstore/bundle",
-            "purl": "",
-            "version": "5.0.0"
-          },
-          {
-            "name": "@sigstore/core",
-            "purl": "",
-            "version": "4.0.1"
-          },
-          {
-            "name": "@sigstore/protobuf-specs",
-            "purl": "",
-            "version": "0.5.1"
-          },
-          {
-            "name": "@sigstore/sign",
-            "purl": "",
-            "version": "5.0.0"
-          },
-          {
-            "name": "@sigstore/tuf",
-            "purl": "",
-            "version": "5.0.0"
-          },
-          {
-            "name": "@sigstore/verify",
-            "purl": "",
-            "version": "4.1.0"
-          },
-          {
-            "name": "@tufjs/canonical-json",
-            "purl": "",
-            "version": "2.0.0"
-          },
-          {
-            "name": "@tufjs/models",
-            "purl": "",
-            "version": "5.0.0"
           },
           {
             "name": "@types/json5",
@@ -2065,11 +1921,6 @@
             "version": "1.6.0"
           },
           {
-            "name": "abbrev",
-            "purl": "",
-            "version": "5.0.0"
-          },
-          {
             "name": "accepts",
             "purl": "",
             "version": "1.3.8"
@@ -2083,11 +1934,6 @@
             "name": "acorn-jsx",
             "purl": "",
             "version": "5.3.2"
-          },
-          {
-            "name": "agent-base",
-            "purl": "",
-            "version": "9.0.0"
           },
           {
             "name": "ajv",
@@ -2108,16 +1954,6 @@
             "name": "any-promise",
             "purl": "",
             "version": "1.3.0"
-          },
-          {
-            "name": "aproba",
-            "purl": "",
-            "version": "2.1.0"
-          },
-          {
-            "name": "archy",
-            "purl": "",
-            "version": "1.0.0"
           },
           {
             "name": "argparse",
@@ -2185,16 +2021,6 @@
             "version": "1.0.0"
           },
           {
-            "name": "bin-links",
-            "purl": "",
-            "version": "7.0.0"
-          },
-          {
-            "name": "binary-extensions",
-            "purl": "",
-            "version": "3.1.0"
-          },
-          {
             "name": "body-parser",
             "purl": "",
             "version": "1.20.3"
@@ -2215,11 +2041,6 @@
             "version": "3.1.2"
           },
           {
-            "name": "cacache",
-            "purl": "",
-            "version": "21.0.1"
-          },
-          {
             "name": "call-bind",
             "purl": "",
             "version": "1.0.7"
@@ -2235,26 +2056,6 @@
             "version": "4.1.2"
           },
           {
-            "name": "chownr",
-            "purl": "",
-            "version": "3.0.0"
-          },
-          {
-            "name": "ci-info",
-            "purl": "",
-            "version": "4.4.0"
-          },
-          {
-            "name": "cidr-regex",
-            "purl": "",
-            "version": "6.0.0"
-          },
-          {
-            "name": "cmd-shim",
-            "purl": "",
-            "version": "9.0.2"
-          },
-          {
             "name": "color-convert",
             "purl": "",
             "version": "2.0.1"
@@ -2263,11 +2064,6 @@
             "name": "color-name",
             "purl": "",
             "version": "1.1.4"
-          },
-          {
-            "name": "common-ancestor-path",
-            "purl": "",
-            "version": "2.0.0"
           },
           {
             "name": "concat-map",
@@ -2325,11 +2121,6 @@
             "version": "7.0.6"
           },
           {
-            "name": "cssesc",
-            "purl": "",
-            "version": "3.0.0"
-          },
-          {
             "name": "date-format",
             "purl": "",
             "version": "4.0.14"
@@ -2375,11 +2166,6 @@
             "version": "1.0.4"
           },
           {
-            "name": "diff",
-            "purl": "",
-            "version": "8.0.4"
-          },
-          {
             "name": "digest-header",
             "purl": "",
             "version": "1.1.0"
@@ -2413,11 +2199,6 @@
             "name": "end-of-stream",
             "purl": "",
             "version": "1.4.4"
-          },
-          {
-            "name": "env-paths",
-            "purl": "",
-            "version": "2.2.1"
           },
           {
             "name": "es-abstract",
@@ -2530,11 +2311,6 @@
             "version": "1.8.1"
           },
           {
-            "name": "exponential-backoff",
-            "purl": "",
-            "version": "3.1.3"
-          },
-          {
             "name": "express",
             "purl": "",
             "version": "4.21.2"
@@ -2565,19 +2341,9 @@
             "version": "4.5.0"
           },
           {
-            "name": "fastest-levenshtein",
-            "purl": "",
-            "version": "1.0.16"
-          },
-          {
             "name": "fastq",
             "purl": "",
             "version": "1.13.0"
-          },
-          {
-            "name": "fdir",
-            "purl": "",
-            "version": "6.5.0"
           },
           {
             "name": "file-entry-cache",
@@ -2640,11 +2406,6 @@
             "version": "8.1.0"
           },
           {
-            "name": "fs-minipass",
-            "purl": "",
-            "version": "3.0.3"
-          },
-          {
             "name": "fs.realpath",
             "purl": "",
             "version": "1.0.0"
@@ -2677,7 +2438,7 @@
           {
             "name": "glob",
             "purl": "",
-            "version": "13.0.6"
+            "version": "7.2.3"
           },
           {
             "name": "glob-parent",
@@ -2750,29 +2511,9 @@
             "version": "1.2.0"
           },
           {
-            "name": "hosted-git-info",
-            "purl": "",
-            "version": "10.1.1"
-          },
-          {
-            "name": "http-cache-semantics",
-            "purl": "",
-            "version": "4.2.0"
-          },
-          {
             "name": "http-errors",
             "purl": "",
             "version": "2.0.0"
-          },
-          {
-            "name": "http-proxy-agent",
-            "purl": "",
-            "version": "9.1.0"
-          },
-          {
-            "name": "https-proxy-agent",
-            "purl": "",
-            "version": "9.1.0"
           },
           {
             "name": "humanize-ms",
@@ -2788,11 +2529,6 @@
             "name": "ignore",
             "purl": "",
             "version": "5.3.1"
-          },
-          {
-            "name": "ignore-walk",
-            "purl": "",
-            "version": "9.0.0"
           },
           {
             "name": "import-fresh",
@@ -2815,16 +2551,6 @@
             "version": "2.0.4"
           },
           {
-            "name": "ini",
-            "purl": "",
-            "version": "7.0.0"
-          },
-          {
-            "name": "init-package-json",
-            "purl": "",
-            "version": "9.0.0"
-          },
-          {
             "name": "installtools",
             "purl": "",
             "version": "0.0.0"
@@ -2838,11 +2564,6 @@
             "name": "internal-slot",
             "purl": "",
             "version": "1.0.7"
-          },
-          {
-            "name": "ip-address",
-            "purl": "",
-            "version": "10.2.0"
           },
           {
             "name": "ipaddr.js",
@@ -2868,11 +2589,6 @@
             "name": "is-callable",
             "purl": "",
             "version": "1.2.7"
-          },
-          {
-            "name": "is-cidr",
-            "purl": "",
-            "version": "7.0.0"
           },
           {
             "name": "is-core-module",
@@ -2965,11 +2681,6 @@
             "version": "4.1.0"
           },
           {
-            "name": "json-parse-even-better-errors",
-            "purl": "",
-            "version": "6.0.0"
-          },
-          {
             "name": "json-schema-traverse",
             "purl": "",
             "version": "0.4.1"
@@ -2978,11 +2689,6 @@
             "name": "json-stable-stringify-without-jsonify",
             "purl": "",
             "version": "1.0.1"
-          },
-          {
-            "name": "json-stringify-nice",
-            "purl": "",
-            "version": "1.1.4"
           },
           {
             "name": "json5",
@@ -2995,24 +2701,9 @@
             "version": "4.0.0"
           },
           {
-            "name": "jsonparse",
-            "purl": "",
-            "version": "1.3.1"
-          },
-          {
             "name": "jsonwebtoken",
             "purl": "",
             "version": "9.0.2"
-          },
-          {
-            "name": "just-diff",
-            "purl": "",
-            "version": "6.0.2"
-          },
-          {
-            "name": "just-diff-apply",
-            "purl": "",
-            "version": "5.5.0"
           },
           {
             "name": "jwa",
@@ -3028,56 +2719,6 @@
             "name": "levn",
             "purl": "",
             "version": "0.4.1"
-          },
-          {
-            "name": "libnpmaccess",
-            "purl": "",
-            "version": "11.0.0"
-          },
-          {
-            "name": "libnpmdiff",
-            "purl": "",
-            "version": "9.0.2"
-          },
-          {
-            "name": "libnpmexec",
-            "purl": "",
-            "version": "11.0.2"
-          },
-          {
-            "name": "libnpmfund",
-            "purl": "",
-            "version": "8.0.2"
-          },
-          {
-            "name": "libnpmorg",
-            "purl": "",
-            "version": "9.0.0"
-          },
-          {
-            "name": "libnpmpack",
-            "purl": "",
-            "version": "10.0.2"
-          },
-          {
-            "name": "libnpmpublish",
-            "purl": "",
-            "version": "12.0.0"
-          },
-          {
-            "name": "libnpmsearch",
-            "purl": "",
-            "version": "10.0.0"
-          },
-          {
-            "name": "libnpmteam",
-            "purl": "",
-            "version": "9.0.0"
-          },
-          {
-            "name": "libnpmversion",
-            "purl": "",
-            "version": "9.0.0"
           },
           {
             "name": "ljharb-monorepo-symlink-test",
@@ -3137,12 +2778,7 @@
           {
             "name": "lru-cache",
             "purl": "",
-            "version": "11.5.2"
-          },
-          {
-            "name": "make-fetch-happen",
-            "purl": "",
-            "version": "16.0.1"
+            "version": "6.0.0"
           },
           {
             "name": "media-typer",
@@ -3177,47 +2813,12 @@
           {
             "name": "minimatch",
             "purl": "",
-            "version": "10.2.5"
+            "version": "3.1.2"
           },
           {
             "name": "minimist",
             "purl": "",
             "version": "1.2.7"
-          },
-          {
-            "name": "minipass",
-            "purl": "",
-            "version": "3.3.6"
-          },
-          {
-            "name": "minipass-collect",
-            "purl": "",
-            "version": "2.0.1"
-          },
-          {
-            "name": "minipass-fetch",
-            "purl": "",
-            "version": "6.0.0"
-          },
-          {
-            "name": "minipass-flush",
-            "purl": "",
-            "version": "1.0.6"
-          },
-          {
-            "name": "minipass-pipeline",
-            "purl": "",
-            "version": "1.2.4"
-          },
-          {
-            "name": "minipass-sized",
-            "purl": "",
-            "version": "2.0.0"
-          },
-          {
-            "name": "minizlib",
-            "purl": "",
-            "version": "3.1.0"
           },
           {
             "name": "mkdirp",
@@ -3233,11 +2834,6 @@
             "name": "ms",
             "purl": "",
             "version": "2.0.0"
-          },
-          {
-            "name": "mute-stream",
-            "purl": "",
-            "version": "4.0.0"
           },
           {
             "name": "mylib",
@@ -3258,71 +2854,6 @@
             "name": "negotiator",
             "purl": "",
             "version": "0.6.3"
-          },
-          {
-            "name": "node-gyp",
-            "purl": "",
-            "version": "13.0.0"
-          },
-          {
-            "name": "nopt",
-            "purl": "",
-            "version": "10.0.1"
-          },
-          {
-            "name": "npm",
-            "purl": "",
-            "version": "12.0.2"
-          },
-          {
-            "name": "npm-audit-report",
-            "purl": "",
-            "version": "8.0.0"
-          },
-          {
-            "name": "npm-bundled",
-            "purl": "",
-            "version": "6.0.0"
-          },
-          {
-            "name": "npm-install-checks",
-            "purl": "",
-            "version": "9.0.0"
-          },
-          {
-            "name": "npm-normalize-package-bin",
-            "purl": "",
-            "version": "6.0.0"
-          },
-          {
-            "name": "npm-package-arg",
-            "purl": "",
-            "version": "14.0.0"
-          },
-          {
-            "name": "npm-packlist",
-            "purl": "",
-            "version": "11.3.0"
-          },
-          {
-            "name": "npm-pick-manifest",
-            "purl": "",
-            "version": "12.0.0"
-          },
-          {
-            "name": "npm-profile",
-            "purl": "",
-            "version": "13.0.1"
-          },
-          {
-            "name": "npm-registry-fetch",
-            "purl": "",
-            "version": "20.0.1"
-          },
-          {
-            "name": "npm-user-validate",
-            "purl": "",
-            "version": "5.0.0"
           },
           {
             "name": "object-assign",
@@ -3400,24 +2931,9 @@
             "version": "5.0.0"
           },
           {
-            "name": "p-map",
-            "purl": "",
-            "version": "7.0.5"
-          },
-          {
-            "name": "pacote",
-            "purl": "",
-            "version": "22.0.0"
-          },
-          {
             "name": "parent-module",
             "purl": "",
             "version": "1.0.1"
-          },
-          {
-            "name": "parse-conflict-json",
-            "purl": "",
-            "version": "6.0.0"
           },
           {
             "name": "parseurl",
@@ -3445,11 +2961,6 @@
             "version": "1.0.7"
           },
           {
-            "name": "path-scurry",
-            "purl": "",
-            "version": "2.0.2"
-          },
-          {
             "name": "path-to-regexp",
             "purl": "",
             "version": "0.1.12"
@@ -3460,19 +2971,9 @@
             "version": "0.0.11"
           },
           {
-            "name": "picomatch",
-            "purl": "",
-            "version": "4.0.5"
-          },
-          {
             "name": "possible-typed-array-names",
             "purl": "",
             "version": "1.0.0"
-          },
-          {
-            "name": "postcss-selector-parser",
-            "purl": "",
-            "version": "7.1.4"
           },
           {
             "name": "prelude-ls",
@@ -3480,39 +2981,9 @@
             "version": "1.2.1"
           },
           {
-            "name": "proc-log",
-            "purl": "",
-            "version": "7.0.0"
-          },
-          {
-            "name": "proggy",
-            "purl": "",
-            "version": "4.0.0"
-          },
-          {
-            "name": "promise-all-reject-late",
-            "purl": "",
-            "version": "1.0.1"
-          },
-          {
-            "name": "promise-call-limit",
-            "purl": "",
-            "version": "3.0.2"
-          },
-          {
-            "name": "promzard",
-            "purl": "",
-            "version": "4.0.0"
-          },
-          {
             "name": "proxy-addr",
             "purl": "",
             "version": "2.0.7"
-          },
-          {
-            "name": "proxy-agent-negotiate",
-            "purl": "",
-            "version": "1.1.0"
           },
           {
             "name": "pump",
@@ -3523,11 +2994,6 @@
             "name": "punycode",
             "purl": "",
             "version": "2.3.1"
-          },
-          {
-            "name": "qrcode-terminal",
-            "purl": "",
-            "version": "0.12.0"
           },
           {
             "name": "qs",
@@ -3548,16 +3014,6 @@
             "name": "raw-body",
             "purl": "",
             "version": "2.5.2"
-          },
-          {
-            "name": "read",
-            "purl": "",
-            "version": "6.0.0"
-          },
-          {
-            "name": "read-cmd-shim",
-            "purl": "",
-            "version": "7.0.0"
           },
           {
             "name": "regexp.prototype.flags",
@@ -3670,51 +3126,6 @@
             "version": "1.0.4"
           },
           {
-            "name": "signal-exit",
-            "purl": "",
-            "version": "4.1.0"
-          },
-          {
-            "name": "sigstore",
-            "purl": "",
-            "version": "5.0.0"
-          },
-          {
-            "name": "smart-buffer",
-            "purl": "",
-            "version": "4.2.0"
-          },
-          {
-            "name": "socks",
-            "purl": "",
-            "version": "2.8.9"
-          },
-          {
-            "name": "socks-proxy-agent",
-            "purl": "",
-            "version": "10.1.0"
-          },
-          {
-            "name": "spdx-exceptions",
-            "purl": "",
-            "version": "2.5.0"
-          },
-          {
-            "name": "spdx-expression-parse",
-            "purl": "",
-            "version": "4.0.0"
-          },
-          {
-            "name": "spdx-license-ids",
-            "purl": "",
-            "version": "3.0.23"
-          },
-          {
-            "name": "ssri",
-            "purl": "",
-            "version": "14.0.0"
-          },
-          {
             "name": "statuses",
             "purl": "",
             "version": "1.5.0"
@@ -3762,17 +3173,12 @@
           {
             "name": "supports-color",
             "purl": "",
-            "version": "10.2.2"
+            "version": "7.2.0"
           },
           {
             "name": "supports-preserve-symlinks-flag",
             "purl": "",
             "version": "1.0.0"
-          },
-          {
-            "name": "tar",
-            "purl": "",
-            "version": "7.5.19"
           },
           {
             "name": "text-table",
@@ -3795,34 +3201,14 @@
             "version": "2.3.8"
           },
           {
-            "name": "tiny-relative-date",
-            "purl": "",
-            "version": "2.0.2"
-          },
-          {
-            "name": "tinyglobby",
-            "purl": "",
-            "version": "0.2.17"
-          },
-          {
             "name": "toidentifier",
             "purl": "",
             "version": "1.0.1"
           },
           {
-            "name": "treeverse",
-            "purl": "",
-            "version": "3.0.0"
-          },
-          {
             "name": "tsconfig-paths",
             "purl": "",
             "version": "3.15.0"
-          },
-          {
-            "name": "tuf-js",
-            "purl": "",
-            "version": "6.0.0"
           },
           {
             "name": "type-check",
@@ -3865,11 +3251,6 @@
             "version": "1.0.2"
           },
           {
-            "name": "undici",
-            "purl": "",
-            "version": "6.27.0"
-          },
-          {
             "name": "unescape",
             "purl": "",
             "version": "1.0.1"
@@ -3900,11 +3281,6 @@
             "version": "1.0.2"
           },
           {
-            "name": "util-deprecate",
-            "purl": "",
-            "version": "1.0.2"
-          },
-          {
             "name": "utility",
             "purl": "",
             "version": "1.18.0"
@@ -3915,19 +3291,9 @@
             "version": "1.0.1"
           },
           {
-            "name": "validate-npm-package-name",
-            "purl": "",
-            "version": "8.0.0"
-          },
-          {
             "name": "vary",
             "purl": "",
             "version": "1.1.2"
-          },
-          {
-            "name": "walk-up-path",
-            "purl": "",
-            "version": "4.0.0"
           },
           {
             "name": "which",
@@ -3953,11 +3319,6 @@
             "name": "wrappy",
             "purl": "",
             "version": "1.0.2"
-          },
-          {
-            "name": "write-file-atomic",
-            "purl": "",
-            "version": "8.0.0"
           },
           {
             "name": "yallist",
@@ -3994,15 +3355,15 @@
       "source": "pkg",
       "summary": {
         "dotnet": 0,
-        "freebsd": 254,
+        "freebsd": 252,
         "go": 0,
         "java": 0,
-        "node": 426,
+        "node": 301,
         "php": 0,
         "python": 3,
         "ruby": 0,
         "rust": 0,
-        "total": 683
+        "total": 556
       }
     }
   }
