@@ -5,12 +5,34 @@
 # --------------------------------------------------------------------------
 
 ARG BASE_VERSION=15
+
+# Build ONLYOFFICE document-server-integration example app so npm-node22 does not ship in runtime
+FROM ghcr.io/daemonless/base-exec:${BASE_VERSION} AS example-builder
+RUN pkg update && \
+    pkg install -y node22 npm-node22 && \
+    mkdir -p /example && \
+    fetch -qo /tmp/ds-example.tar.gz \
+        https://github.com/ONLYOFFICE/document-server-integration/archive/refs/heads/master.tar.gz && \
+    tar -xzf /tmp/ds-example.tar.gz \
+        --strip-components=4 \
+        -C /example \
+        document-server-integration-master/web/documentserver-example/nodejs && \
+    cd /example && \
+    npm install --omit=dev && \
+    npm install ejs && \
+    npm cache clean --force && \
+    rm -f /tmp/ds-example.tar.gz && \
+    rm -rf /example/public/assets/document-templates && \
+    mkdir -p /example/files /example/public/assets/document-formats && \
+    pkg clean -ay && \
+    rm -rf /var/cache/pkg/* /var/db/pkg/repos/*
+
 FROM ghcr.io/daemonless/nginx-base:${BASE_VERSION}
 
 ARG FREEBSD_ARCH=amd64
 ARG PKG_NAME="onlyoffice-documentserver"
 # rabbitmq explicit: DS 9.4.0 dropped it as a dep; converter still needs the broker
-ARG PACKAGES="${PKG_NAME} rabbitmq postgresql18-client node22 npm-node22"
+ARG PACKAGES="${PKG_NAME} rabbitmq postgresql18-client node22"
 ARG UPSTREAM_URL="https://api.github.com/repos/ONLYOFFICE/DocumentServer/releases/latest"
 ARG UPSTREAM_JQ='.tag_name | ltrimstr("v")'
 
@@ -32,9 +54,19 @@ LABEL org.opencontainers.image.title="ONLYOFFICE Document Server" \
       io.daemonless.packages="${PACKAGES}"
 
 # Install onlyoffice-documentserver and all dependencies
-RUN pkg-slim enable && \
+RUN pkg-slim enable \
+        --ignore '/usr/local/www/onlyoffice/documentserver/web-apps/apps/*/main/resources/help/*' \
+        --ignore '/usr/local/lib/gcc*/libgccjit*' \
+        --ignore '/usr/local/lib/libopcodes*' \
+        --ignore '/usr/local/lib/libbfd*' \
+        --ignore '/usr/local/lib/libPyImath*' && \
     pkg update && \
     pkg install -y ${PACKAGES} && \
+    if [ -f /usr/local/lib/libdoctrenderer.so ] && \
+       [ -f /usr/local/www/onlyoffice/documentserver/server/FileConverter/bin/libdoctrenderer.so ]; then \
+        ln -sf /usr/local/lib/libdoctrenderer.so \
+            /usr/local/www/onlyoffice/documentserver/server/FileConverter/bin/libdoctrenderer.so; \
+    fi && \
     mkdir -p /app && \
     pkg query '%v' ${PKG_NAME} > /app/version && \
     pkg clean -ay && \
@@ -44,25 +76,10 @@ RUN pkg-slim enable && \
 RUN mkdir -p /config/data /config/logs /config/fonts /config/cache && \
     chown -R bsd:bsd /config
 
-# Install ONLYOFFICE document-server-integration example app
-RUN mkdir -p /usr/local/www/onlyoffice/example && \
-    fetch -qo /tmp/ds-example.tar.gz \
-        https://github.com/ONLYOFFICE/document-server-integration/archive/refs/heads/master.tar.gz && \
-    tar -xzf /tmp/ds-example.tar.gz \
-        --strip-components=4 \
-        -C /usr/local/www/onlyoffice/example \
-        document-server-integration-master/web/documentserver-example/nodejs && \
-    cd /usr/local/www/onlyoffice/example && \
-    npm install --omit=dev && \
-    npm install ejs && \
-    npm cache clean --force && \
-    rm /tmp/ds-example.tar.gz && \
-    mkdir -p /usr/local/www/onlyoffice/example/files && \
-    chown -R bsd:bsd /usr/local/www/onlyoffice/example && \
-    mkdir -p /usr/local/www/onlyoffice/example/public/assets/document-formats && \
-    ln -sf /usr/local/www/onlyoffice/documentserver/document-formats/onlyoffice-docs-formats.json \
+# Copy pre-built ONLYOFFICE document-server-integration example app and wire asset symlinks
+COPY --from=example-builder --chown=bsd:bsd /example /usr/local/www/onlyoffice/example
+RUN ln -sf /usr/local/www/onlyoffice/documentserver/document-formats/onlyoffice-docs-formats.json \
         /usr/local/www/onlyoffice/example/public/assets/document-formats/onlyoffice-docs-formats.json && \
-    rm -rf /usr/local/www/onlyoffice/example/public/assets/document-templates && \
     ln -sf /usr/local/www/onlyoffice/documentserver/document-templates \
         /usr/local/www/onlyoffice/example/public/assets/document-templates && \
     for ext in docx xlsx pptx pdf; do \
