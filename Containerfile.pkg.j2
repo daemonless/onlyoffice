@@ -1,9 +1,9 @@
-ARG BASE_VERSION=15
+ARG BASE_VERSION=15.1
 
-# Build ONLYOFFICE document-server-integration example app so npm-node22 does not ship in runtime
+# Build ONLYOFFICE document-server-integration example app so npm-node24 does not ship in runtime
 FROM ghcr.io/daemonless/base-exec:${BASE_VERSION} AS example-builder
 RUN pkg update && \
-    pkg install -y node22 npm-node22 && \
+    pkg install -y node24 npm-node24 && \
     mkdir -p /example && \
     fetch -qo /tmp/ds-example.tar.gz \
         https://github.com/ONLYOFFICE/document-server-integration/archive/refs/heads/master.tar.gz && \
@@ -26,7 +26,7 @@ FROM ghcr.io/daemonless/nginx-base:${BASE_VERSION}
 ARG FREEBSD_ARCH=amd64
 ARG PKG_NAME="onlyoffice-documentserver"
 # rabbitmq explicit: DS 9.4.0 dropped it as a dep; converter still needs the broker
-ARG PACKAGES="${PKG_NAME} rabbitmq postgresql18-client node22"
+ARG PACKAGES="${PKG_NAME} rabbitmq postgresql18-client node24"
 ARG UPSTREAM_URL="https://api.github.com/repos/ONLYOFFICE/DocumentServer/releases/latest"
 ARG UPSTREAM_JQ='.tag_name | ltrimstr("v")'
 
