@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02T10:03:04Z",
+  "generated": "2026-12-13T23:22:37Z",
   "image": "onlyoffice",
   "tags": {
     "pkg": {
@@ -3389,9 +3389,9 @@
       }
     },
     "pkg-latest": {
-      "app_version": "10.0.0_2",
+      "app_version": "10.0.0_3",
       "arch": "amd64",
-      "generated": "2026-12-02T10:00:25Z",
+      "generated": "2026-12-13T23:20:47Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -3824,7 +3824,7 @@
               "MIT"
             ],
             "name": "fontconfig",
-            "version": "2.18.3_1,1"
+            "version": "2.18.4,1"
           },
           {
             "licenses": [
@@ -3891,6 +3891,17 @@
             ],
             "name": "glib",
             "version": "2.88.3_1,2"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE",
+              "MIT",
+              "BSD3CLAUSE",
+              "APACHE20",
+              "GPLv3+"
+            ],
+            "name": "glslang",
+            "version": "16.7.0_1"
           },
           {
             "licenses": [
@@ -3971,7 +3982,7 @@
               "MIT"
             ],
             "name": "harfbuzz",
-            "version": "15.0.0_1"
+            "version": "15.2.0_1"
           },
           {
             "licenses": [
@@ -3997,11 +4008,10 @@
           },
           {
             "licenses": [
-              "MIT",
-              "GPLv2+"
+              "GPL-2.0-or-later"
             ],
             "name": "hwdata",
-            "version": "0.413,1"
+            "version": "0.414,1"
           },
           {
             "licenses": [
@@ -4053,7 +4063,7 @@
               "LGPL20+"
             ],
             "name": "lame",
-            "version": "4.0_1"
+            "version": "4.1"
           },
           {
             "licenses": [
@@ -4335,7 +4345,7 @@
               "LGPL21+"
             ],
             "name": "libgcrypt",
-            "version": "1.12.4_1"
+            "version": "1.12.5"
           },
           {
             "licenses": [
@@ -4358,14 +4368,14 @@
               "GPLv2"
             ],
             "name": "libgpg-error",
-            "version": "1.61_1"
+            "version": "1.62"
           },
           {
             "licenses": [
               "LGPL3+"
             ],
             "name": "libheif",
-            "version": "1.23.7_1"
+            "version": "1.23.7_2"
           },
           {
             "licenses": [
@@ -4403,7 +4413,7 @@
               "LGPL3"
             ],
             "name": "libksba",
-            "version": "1.8.1_1"
+            "version": "1.9.1"
           },
           {
             "licenses": [
@@ -4594,7 +4604,7 @@
               "LGPL3+"
             ],
             "name": "libunistring",
-            "version": "1.4.2_1"
+            "version": "1.5"
           },
           {
             "licenses": [
@@ -4672,7 +4682,7 @@
               "MIT"
             ],
             "name": "libxkbcommon",
-            "version": "1.13.2_1"
+            "version": "1.13.3"
           },
           {
             "licenses": [
@@ -4700,7 +4710,7 @@
               "MIT"
             ],
             "name": "llhttp",
-            "version": "9.4.4_1"
+            "version": "9.5.0"
           },
           {
             "licenses": [
@@ -4747,7 +4757,7 @@
               "MIT"
             ],
             "name": "mesa-libs",
-            "version": "26.2.2_1"
+            "version": "26.2.2_2"
           },
           {
             "licenses": [
@@ -4782,14 +4792,14 @@
               "LGPL21"
             ],
             "name": "mpg123",
-            "version": "1.33.7_1"
+            "version": "1.34.0"
           },
           {
             "licenses": [
               "MIT"
             ],
             "name": "nbytes",
-            "version": "0.1.4"
+            "version": "0.1.5"
           },
           {
             "licenses": [
@@ -4811,7 +4821,7 @@
               "MIT"
             ],
             "name": "node24",
-            "version": "24.22.3"
+            "version": "24.23.0_1"
           },
           {
             "licenses": [
@@ -4832,7 +4842,7 @@
               "MPL20"
             ],
             "name": "nss",
-            "version": "3.134_1"
+            "version": "3.135"
           },
           {
             "licenses": [
@@ -4846,7 +4856,7 @@
               "AGPLv3"
             ],
             "name": "onlyoffice-documentserver",
-            "version": "10.0.0_2"
+            "version": "10.0.0_3"
           },
           {
             "licenses": [
@@ -4902,7 +4912,7 @@
               "LGPL21+"
             ],
             "name": "pango",
-            "version": "1.58.2_1"
+            "version": "1.59.0"
           },
           {
             "licenses": [
@@ -5062,7 +5072,7 @@
               "APACHE20"
             ],
             "name": "shaderc",
-            "version": "2026.4_1"
+            "version": "2026.5"
           },
           {
             "licenses": [
@@ -5077,21 +5087,21 @@
               "APACHE20"
             ],
             "name": "simdjson",
-            "version": "5.1.1"
+            "version": "5.4.1"
           },
           {
             "licenses": [
               "NCSA"
             ],
             "name": "spirv-llvm-translator-llvm19",
-            "version": "19.1.24"
+            "version": "19.1.25"
           },
           {
             "licenses": [
               "APACHE20"
             ],
             "name": "spirv-tools",
-            "version": "2026.4"
+            "version": "2026.5"
           },
           {
             "licenses": [
@@ -5114,7 +5124,7 @@
               "BSD3CLAUSE"
             ],
             "name": "svt-av1",
-            "version": "4.3.0"
+            "version": "4.3.1"
           },
           {
             "licenses": [
@@ -5142,7 +5152,7 @@
               "LGPL21"
             ],
             "name": "vips",
-            "version": "8.18.7_3"
+            "version": "8.19.0"
           },
           {
             "licenses": [
@@ -5156,7 +5166,7 @@
               "APACHE20"
             ],
             "name": "vulkan-loader",
-            "version": "1.4.368"
+            "version": "1.4.369"
           },
           {
             "licenses": [
@@ -5213,7 +5223,7 @@
               "GPLv2"
             ],
             "name": "zstd",
-            "version": "1.5.7_3"
+            "version": "1.6.0_1"
           }
         ],
         "go": [],
@@ -6749,7 +6759,7 @@
       "source": "pkg",
       "summary": {
         "dotnet": 0,
-        "freebsd": 253,
+        "freebsd": 254,
         "go": 0,
         "java": 0,
         "node": 301,
@@ -6757,7 +6767,7 @@
         "python": 3,
         "ruby": 0,
         "rust": 0,
-        "total": 557
+        "total": 558
       }
     }
   }
