@@ -65,7 +65,7 @@ x-daemonless:
     volumes:
       /config: "Persistent data, logs, and configuration"
     ports:
-      80: "HTTP (document server + example app at /example/). Map host port 8080→80"
+      8080: "HTTP (document server + example app at /example/)"
 
 services:
   onlyoffice:
@@ -89,6 +89,8 @@ services:
       - TZ=${TZ:-UTC}
     volumes:
       - ${CONFIG_LOCATION}:/config
+    ports:
+      - "8080:8080"
 
   onlyoffice-postgresql:
     image: ghcr.io/daemonless/postgres:latest
