@@ -21,59 +21,103 @@ chown -R bsd:bsd /config
 # --- 3. Write local.json from environment ---
 echo "[onlyoffice] Writing ${CONF_DIR}/local.json..."
 
-# Generate a JWT secret if not provided
+# Generate a JWT secret if unset/empty; keep default behavior backwards-compatible
 JWT_SECRET="${JWT_SECRET:-$(node -e "console.log(require('crypto').randomBytes(16).toString('hex'))")}"
 JWT_ENABLED="${JWT_ENABLED:-true}"
+ALLOW_PRIVATE_IP_ADDRESS="${ALLOW_PRIVATE_IP_ADDRESS:-true}"
+ALLOW_META_IP_ADDRESS="${ALLOW_META_IP_ADDRESS:-false}"
+EXAMPLE_ENABLED="${EXAMPLE_ENABLED:-true}"
 
-cat > "${CONF_DIR}/local.json" << JSONEOF
-{
-  "services": {
-    "CoAuthoring": {
-      "sql": {
-        "type": "postgres",
-        "dbHost": "${DB_HOST:-onlyoffice-postgresql}",
-        "dbPort": ${DB_PORT:-5432},
-        "dbName": "${DB_NAME:-onlyoffice}",
-        "dbUser": "${DB_USER:-onlyoffice}",
-        "dbPass": "${DB_PWD:-onlyoffice}"
+if [ "${JWT_ENABLED}" = "true" ] && [ "${JWT_SECRET}" = "secret" ]; then
+    echo "[onlyoffice] WARNING: JWT_ENABLED=true with default JWT_SECRET=secret; set a strong random JWT_SECRET"
+fi
+
+# Dedicated secure_link / storage.fs secret decoupled from JWT_SECRET
+SECURE_LINK_FILE="/config/data/secure_link.secret"
+if [ -z "${SECURE_LINK_SECRET:-}" ]; then
+    if [ -f "${SECURE_LINK_FILE}" ]; then
+        SECURE_LINK_SECRET="$(cat "${SECURE_LINK_FILE}")"
+    fi
+    if [ -z "${SECURE_LINK_SECRET:-}" ]; then
+        SECURE_LINK_SECRET="$(node -e "console.log(require('crypto').randomBytes(16).toString('hex'))")"
+        (umask 077; printf '%s' "${SECURE_LINK_SECRET}" > "${SECURE_LINK_FILE}")
+        chown bsd:bsd "${SECURE_LINK_FILE}"
+        chmod 600 "${SECURE_LINK_FILE}"
+    fi
+fi
+
+export CONF_DIR DB_HOST DB_PORT DB_NAME DB_USER DB_PWD AMQP_URI
+export JWT_ENABLED JWT_SECRET JWT_HEADER SECURE_LINK_SECRET
+export ALLOW_PRIVATE_IP_ADDRESS ALLOW_META_IP_ADDRESS
+node -e '
+const fs = require("fs");
+const toBool = (v, d) => {
+  if (v === undefined || v === "") return d;
+  return String(v).toLowerCase() === "true";
+};
+const jwtEnabled = toBool(process.env.JWT_ENABLED, true);
+const cfg = {
+  services: {
+    CoAuthoring: {
+      sql: {
+        type: "postgres",
+        dbHost: process.env.DB_HOST || "onlyoffice-postgresql",
+        dbPort: parseInt(process.env.DB_PORT || "5432", 10),
+        dbName: process.env.DB_NAME || "onlyoffice",
+        dbUser: process.env.DB_USER || "onlyoffice",
+        dbPass: process.env.DB_PWD || "onlyoffice"
       },
-      "token": {
-        "enable": {
-          "request": {
-            "inbox": ${JWT_ENABLED},
-            "outbox": ${JWT_ENABLED}
+      token: {
+        enable: {
+          request: {
+            inbox: jwtEnabled,
+            outbox: jwtEnabled
           },
-          "browser": ${JWT_ENABLED}
+          browser: jwtEnabled
         },
-        "inbox": { "header": "${JWT_HEADER:-Authorization}" },
-        "outbox": { "header": "${JWT_HEADER:-Authorization}" }
+        inbox: { header: process.env.JWT_HEADER || "Authorization" },
+        outbox: { header: process.env.JWT_HEADER || "Authorization" }
       },
-      "secret": {
-        "browser": { "string": "${JWT_SECRET}" },
-        "inbox":   { "string": "${JWT_SECRET}" },
-        "outbox":  { "string": "${JWT_SECRET}" },
-        "session": { "string": "${JWT_SECRET}" }
+      secret: {
+        browser: { string: process.env.JWT_SECRET },
+        inbox:   { string: process.env.JWT_SECRET },
+        outbox:  { string: process.env.JWT_SECRET },
+        session: { string: process.env.JWT_SECRET }
       },
       "request-filtering-agent": {
-        "allowPrivateIPAddress": true,
-        "allowMetaIPAddress": true
+        allowPrivateIPAddress: toBool(process.env.ALLOW_PRIVATE_IP_ADDRESS, true),
+        allowMetaIPAddress: toBool(process.env.ALLOW_META_IP_ADDRESS, false)
       }
     }
   },
-  "rabbitmq": {
-    "url": "${AMQP_URI:-amqp://guest:guest@localhost}"
+  rabbitmq: {
+    url: process.env.AMQP_URI || "amqp://guest:guest@localhost"
   },
-  "storage": {
-    "fs": {
-      "secretString": "${JWT_SECRET}"
+  storage: {
+    fs: {
+      secretString: process.env.SECURE_LINK_SECRET
     }
   }
-}
-JSONEOF
+};
+fs.writeFileSync(`${process.env.CONF_DIR}/local.json`, JSON.stringify(cfg, null, 2) + "\n");
+'
 chown bsd:bsd "${CONF_DIR}/local.json"
+chmod 600 "${CONF_DIR}/local.json"
 
-# Patch nginx ds.conf: set the JWT_SECRET as the secure_link_secret
-sed -i '' "s/set \$secure_link_secret .*;/set \$secure_link_secret ${JWT_SECRET};/" "${CONF_DIR}/nginx/ds.conf"
+# Patch nginx ds.conf: set dedicated secure_link_secret (decoupled from JWT_SECRET)
+node -e '
+const fs = require("fs");
+const p = `${process.env.CONF_DIR}/nginx/ds.conf`;
+const secret = process.env.SECURE_LINK_SECRET;
+const src = fs.readFileSync(p, "utf8");
+const out = src.replace(/set \$secure_link_secret .*;/, () => `set $secure_link_secret ${secret};`);
+fs.writeFileSync(p, out);
+'
+
+# Strip localhost exception from ds-docservice.conf so host-network proxies cannot reach /internal or /info
+if [ -f "${CONF_DIR}/nginx/includes/ds-docservice.conf" ]; then
+    sed -i '' '/^[[:space:]]*allow[[:space:]]\{1,\}127\.0\.0\.1[[:space:]]*;/d' "${CONF_DIR}/nginx/includes/ds-docservice.conf"
+fi
 
 # Patch listen port — defaults to 80; set HTTP_PORT=8080 when using network_mode: host
 HTTP_PORT="${HTTP_PORT:-80}"
@@ -110,8 +154,9 @@ if ! grep -q 'map \$http_upgrade \$connection_upgrade' "${CONF_DIR}/nginx/includ
         "${CONF_DIR}/nginx/includes/http-common.conf"
 fi
 
-# Proxy for the example app
-cat > "${CONF_DIR}/nginx/includes/ds-example.conf" << 'EXEOF'
+# Proxy for the example app (optional)
+if [ "${EXAMPLE_ENABLED}" = "true" ]; then
+    cat > "${CONF_DIR}/nginx/includes/ds-example.conf" << 'EXEOF'
 location /example/ {
     proxy_pass http://localhost:3000/;
     proxy_set_header Host $http_host;
@@ -133,15 +178,79 @@ location /editor {
     proxy_set_header X-Forwarded-Host $http_host;
 }
 EXEOF
+    if [ -f /usr/local/etc/rcd.d/onlyoffice-example.ucl ]; then
+        sed -i '' 's/^enable = false;/enable = true;/' /usr/local/etc/rcd.d/onlyoffice-example.ucl
+    fi
+else
+    cat > "${CONF_DIR}/nginx/includes/ds-example.conf" << 'EXEOF'
+# Example app disabled (EXAMPLE_ENABLED=false)
+EXEOF
+    if [ -f /usr/local/etc/rcd.d/onlyoffice-example.ucl ]; then
+        sed -i '' 's/^enable = true;/enable = false;/' /usr/local/etc/rcd.d/onlyoffice-example.ucl
+    fi
+fi
 
-# --- 4b. Run all docserver services as bsd, not onlyoffice ---
+# --- 4b. Run all docserver services as bsd, harden supervisor configs ---
 for _conf in "${CONF_DIR}/supervisor/ds-docservice.conf" "${CONF_DIR}/supervisor/ds-converter.conf" "${CONF_DIR}/supervisor/ds-metrics.conf"; do
-    [ -f "$_conf" ] && sed -i '' 's/^user=onlyoffice/user=bsd/' "$_conf"
+    [ -f "$_conf" ] || continue
+    _tmp="${_conf}.tmp"
+    tr -d '\r' < "$_conf" > "$_tmp" && mv "$_tmp" "$_conf"
+    sed -i '' \
+        -e 's/^user=onlyoffice/user=bsd/' \
+        -e 's/^stdout_logfile_maxbytes=0$/stdout_logfile_maxbytes=10MB/' \
+        -e 's/^stdout_logfile_backups=0$/stdout_logfile_backups=5/' \
+        -e 's/^stderr_logfile_maxbytes=0$/stderr_logfile_maxbytes=10MB/' \
+        -e 's/^stderr_logfile_backups=0$/stderr_logfile_backups=5/' \
+        "$_conf"
 done
+
+# Bind metrics/StatsD interface to loopback only
+if [ -f "${CONF_DIR}/supervisor/ds-metrics.conf" ] && \
+   ! grep -q 'DS_METRICS_HOST' "${CONF_DIR}/supervisor/ds-metrics.conf"; then
+    sed -i '' 's/^\(environment=.*\)$/\1,DS_METRICS_HOST="127.0.0.1"/' "${CONF_DIR}/supervisor/ds-metrics.conf"
+fi
+
+# Optional custom CA bundle for docservice outbound HTTPS
+if [ -n "${NODE_EXTRA_CA_CERTS:-}" ] && [ -f "${CONF_DIR}/supervisor/ds-docservice.conf" ]; then
+    node -e '
+const fs = require("fs");
+const p = `${process.env.CONF_DIR}/supervisor/ds-docservice.conf`;
+const ca = process.env.NODE_EXTRA_CA_CERTS;
+let src = fs.readFileSync(p, "utf8");
+if (/NODE_EXTRA_CA_CERTS=/.test(src)) {
+  src = src.replace(/NODE_EXTRA_CA_CERTS="[^"]*"|NODE_EXTRA_CA_CERTS=[^,\n]+/, () => `NODE_EXTRA_CA_CERTS="${ca}"`);
+} else {
+  src = src.replace(/^(environment=.*)$/m, (_, line) => `${line},NODE_EXTRA_CA_CERTS="${ca}"`);
+}
+fs.writeFileSync(p, src);
+'
+fi
+
 supervisorctl reread 2>/dev/null || true
 supervisorctl update 2>/dev/null || true
 chmod -R a+rX "${CONF_DIR}/"
+chown bsd:bsd "${CONF_DIR}/local.json" "${CONF_DIR}/nginx/ds.conf"
+chmod 600 "${CONF_DIR}/local.json" "${CONF_DIR}/nginx/ds.conf"
 chown -R bsd:bsd /usr/local/www/onlyoffice/example
+
+# Index custom user fonts from /config/fonts if any are present
+if find /config/fonts -maxdepth 3 -type f \( -iname '*.ttf' -o -iname '*.otf' -o -iname '*.ttc' \) 2>/dev/null | grep -q .; then
+    echo "[onlyoffice] Indexing custom fonts from /config/fonts..."
+    ln -sfn /config/fonts /usr/local/share/fonts/custom
+    fc-cache -f
+    for _f in /usr/local/bin/documentserver-generate-allfonts /usr/local/bin/documentserver-generate-allfonts.sh; do
+        if [ -x "$_f" ]; then
+            "$_f" true
+            break
+        fi
+    done
+    for _f in /usr/local/bin/documentserver-flush-cache /usr/local/bin/documentserver-flush-cache.sh; do
+        if [ -x "$_f" ]; then
+            RESTART_CONDITION=false "$_f"
+            break
+        fi
+    done
+fi
 
 # Create cache dir with correct ownership (docservice writes here as bsd)
 mkdir -p /var/db/onlyoffice/documentserver/App_Data/cache/files/data
@@ -214,37 +323,48 @@ fs.writeFileSync('${CONF_DIR}/local.json', JSON.stringify(cfg, null, 2));
 "
     chown -R bsd:bsd "${WOPI_KEY_DIR}"
     chown bsd:bsd "${CONF_DIR}/local.json"
+    chmod 600 "${CONF_DIR}/local.json"
 fi
 
 # --- 8. Configure example app ---
-echo "[onlyoffice] Configuring example app..."
-EXAMPLE_DIR=/usr/local/www/onlyoffice/example
-CLEAN_HOST=$(echo "${EXAMPLE_SERVER_URL:-localhost:8080}" | sed 's|http://||; s|https://||; s|/.*||')
+if [ "${EXAMPLE_ENABLED}" = "true" ]; then
+    echo "[onlyoffice] Configuring example app..."
+    EXAMPLE_DIR=/usr/local/www/onlyoffice/example
+    CLEAN_HOST=$(echo "${EXAMPLE_SERVER_URL:-localhost:8080}" | sed 's|http://||; s|https://||; s|/.*||')
 
-ln -sf /usr/local/www/onlyoffice/documentserver/document-formats/onlyoffice-docs-formats.json \
-    "${EXAMPLE_DIR}/public/assets/document-formats/onlyoffice-docs-formats.json"
-rm -rf "${EXAMPLE_DIR}/public/assets/document-templates"
-ln -sf /usr/local/www/onlyoffice/documentserver/document-templates \
-    "${EXAMPLE_DIR}/public/assets/document-templates"
+    ln -sf /usr/local/www/onlyoffice/documentserver/document-formats/onlyoffice-docs-formats.json \
+        "${EXAMPLE_DIR}/public/assets/document-formats/onlyoffice-docs-formats.json"
+    rm -rf "${EXAMPLE_DIR}/public/assets/document-templates"
+    ln -sf /usr/local/www/onlyoffice/documentserver/document-templates \
+        "${EXAMPLE_DIR}/public/assets/document-templates"
 
-cat > "${EXAMPLE_DIR}/config/local.json" << EXEOF
-{
-  "server": {
-    "siteUrl": "http://${CLEAN_HOST}/",
-    "exampleUrl": "http://${CLEAN_HOST}/example",
-    "storageFolder": "/config/files",
-    "storagePath": "/config/files"
+    export EXAMPLE_DIR CLEAN_HOST
+    node -e '
+const fs = require("fs");
+const jwtEnabled = String(process.env.JWT_ENABLED || "true").toLowerCase() === "true";
+const wopiEnabled = String(process.env.WOPI_ENABLED || "false").toLowerCase() === "true";
+const cfg = {
+  server: {
+    siteUrl: `http://${process.env.CLEAN_HOST}/`,
+    exampleUrl: `http://${process.env.CLEAN_HOST}/example`,
+    storageFolder: "/config/files",
+    storagePath: "/config/files"
   },
-  "token": {
-    "enable": ${JWT_ENABLED},
-    "useforrequest": true,
-    "secret": "${JWT_SECRET}"
+  token: {
+    enable: jwtEnabled,
+    useforrequest: true,
+    secret: process.env.JWT_SECRET
   },
-  "wopi": {
-    "enable": ${WOPI_ENABLED:-false}
+  wopi: {
+    enable: wopiEnabled
   }
-}
-EXEOF
-chown -R bsd:bsd "${EXAMPLE_DIR}/config" "${EXAMPLE_DIR}/files"
+};
+fs.writeFileSync(`${process.env.EXAMPLE_DIR}/config/local.json`, JSON.stringify(cfg, null, 2) + "\n");
+'
+    chown -R bsd:bsd "${EXAMPLE_DIR}/config" "${EXAMPLE_DIR}/files"
+    chmod 600 "${EXAMPLE_DIR}/config/local.json"
+else
+    echo "[onlyoffice] Example app disabled (EXAMPLE_ENABLED=${EXAMPLE_ENABLED})"
+fi
 
 echo "[onlyoffice] is ready"
