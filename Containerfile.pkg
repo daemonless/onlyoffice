@@ -32,7 +32,7 @@ FROM ghcr.io/daemonless/nginx-base:${BASE_VERSION}
 ARG FREEBSD_ARCH=amd64
 ARG PKG_NAME="onlyoffice-documentserver"
 # rabbitmq explicit: DS 9.4.0 dropped it as a dep; converter still needs the broker
-ARG PACKAGES="${PKG_NAME} rabbitmq postgresql18-client node24"
+ARG PACKAGES="${PKG_NAME} rabbitmq postgresql18-client node24 dejavu liberation-fonts-ttf croscorefonts crosextrafonts-caladea crosextrafonts-carlito freefont-ttf noto-basic"
 ARG UPSTREAM_URL="https://api.github.com/repos/ONLYOFFICE/DocumentServer/releases/latest"
 ARG UPSTREAM_JQ='.tag_name | ltrimstr("v")'
 
@@ -46,6 +46,7 @@ LABEL org.opencontainers.image.title="ONLYOFFICE Document Server" \
       org.opencontainers.image.vendor="daemonless" \
       org.opencontainers.image.authors="daemonless" \
       io.daemonless.category="Productivity" \
+      io.daemonless.port="8080" \
       io.daemonless.volumes="/config" \
       io.daemonless.arch="${FREEBSD_ARCH}" \
       io.daemonless.pkg-source="pkg" \
@@ -67,6 +68,15 @@ RUN pkg-slim enable \
         ln -sf /usr/local/lib/libdoctrenderer.so \
             /usr/local/www/onlyoffice/documentserver/server/FileConverter/bin/libdoctrenderer.so; \
     fi && \
+    fc-cache -f && \
+    if [ ! -s /usr/local/www/onlyoffice/documentserver/sdkjs/common/AllFonts.js ]; then \
+        for _f in /usr/local/bin/documentserver-generate-allfonts /usr/local/bin/documentserver-generate-allfonts.sh; do \
+            [ -x "$_f" ] && "$_f" true && break; \
+        done; \
+    fi && \
+    for _f in /usr/local/bin/documentserver-flush-cache /usr/local/bin/documentserver-flush-cache.sh; do \
+        [ -x "$_f" ] && RESTART_CONDITION=false "$_f" && break; \
+    done && \
     mkdir -p /app && \
     pkg query '%v' ${PKG_NAME} > /app/version && \
     pkg clean -ay && \
@@ -106,9 +116,13 @@ ENV DB_HOST=onlyoffice-postgresql \
     JWT_HEADER=Authorization \
     JWT_IN_BODY=false \
     WOPI_ENABLED=false \
+    ALLOW_PRIVATE_IP_ADDRESS=true \
+    ALLOW_META_IP_ADDRESS=false \
+    EXAMPLE_ENABLED=true \
     EXAMPLE_SERVER_URL=localhost
 
 # --- Expose (Injected by Generator) ---
+EXPOSE 8080
 
 # --- Volumes (Injected by Generator) ---
 VOLUME /config
