@@ -1,0 +1,28 @@
+# CIT test compose file
+name: onlyoffice-test
+
+services:
+  onlyoffice-postgresql:
+    image: ghcr.io/daemonless/postgres:latest
+    network_mode: host
+    annotations:
+      org.freebsd.jail.allow.sysvipc: "true"
+    environment:
+      POSTGRES_DB: onlyoffice
+      POSTGRES_USER: onlyoffice
+      POSTGRES_PASSWORD: testpassword
+      POSTGRES_HOST_AUTH_METHOD: trust
+
+  onlyoffice:
+    image: ghcr.io/daemonless/onlyoffice:build
+    network_mode: host
+    environment:
+      DB_HOST: "127.0.0.1"
+      DB_PORT: "5432"
+      DB_NAME: onlyoffice
+      DB_USER: onlyoffice
+      DB_PWD: testpassword
+      HTTP_PORT: "8080"
+      EXAMPLE_SERVER_URL: "127.0.0.1:8080"
+    depends_on:
+      - onlyoffice-postgresql
