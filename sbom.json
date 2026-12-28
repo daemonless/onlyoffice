@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-24T11:18:55Z",
+  "generated": "2026-12-28T18:28:50Z",
   "image": "onlyoffice",
   "tags": {
     "pkg": {
       "app_version": "9.4.0_4",
       "arch": "amd64",
-      "generated": "2026-12-24T11:11:59Z",
+      "generated": "2026-12-28T18:25:57Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -330,7 +330,7 @@
               "MPL20"
             ],
             "name": "ca_root_nss",
-            "version": "3.134"
+            "version": "3.135"
           },
           {
             "licenses": [
@@ -1659,7 +1659,7 @@
               "BSD2CLAUSE"
             ],
             "name": "pkg-slim",
-            "version": "0.1.3"
+            "version": "0.1.5"
           },
           {
             "licenses": [
@@ -3477,7 +3477,7 @@
     "pkg-latest": {
       "app_version": "10.0.0_3",
       "arch": "amd64",
-      "generated": "2026-12-24T11:15:29Z",
+      "generated": "2026-12-28T18:21:42Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -3738,7 +3738,7 @@
               "APACHE20"
             ],
             "name": "ImageMagick7",
-            "version": "7.1.2.36_2"
+            "version": "7.1.2.39"
           },
           {
             "licenses": [
@@ -3802,7 +3802,7 @@
               "MPL20"
             ],
             "name": "ca_root_nss",
-            "version": "3.134"
+            "version": "3.135"
           },
           {
             "licenses": [
@@ -3926,7 +3926,7 @@
               "GPLv3+"
             ],
             "name": "ffmpeg",
-            "version": "9.0.2_5,1"
+            "version": "9.1,1"
           },
           {
             "licenses": [
@@ -4172,7 +4172,7 @@
               "ZLIB"
             ],
             "name": "jpeg-turbo",
-            "version": "3.2.1_1"
+            "version": "3.2.2"
           },
           {
             "licenses": [
@@ -4580,21 +4580,21 @@
               "MIT"
             ],
             "name": "libnghttp2",
-            "version": "1.71.0_1"
+            "version": "1.72.0"
           },
           {
             "licenses": [
               "MIT"
             ],
             "name": "libnghttp3",
-            "version": "1.19.0"
+            "version": "1.20.0"
           },
           {
             "licenses": [
               "MIT"
             ],
             "name": "libngtcp2",
-            "version": "1.26.0"
+            "version": "1.27.0"
           },
           {
             "licenses": [
@@ -4630,7 +4630,7 @@
               "LGPL21+"
             ],
             "name": "libplacebo",
-            "version": "7.387.0"
+            "version": "7.387.0_1"
           },
           {
             "licenses": [
@@ -4944,7 +4944,7 @@
               "BSD2CLAUSE"
             ],
             "name": "nginx",
-            "version": "1.30.8_6,3"
+            "version": "1.30.9_3,3"
           },
           {
             "licenses": [
@@ -5091,7 +5091,7 @@
               "BSD3CLAUSE"
             ],
             "name": "pcre2",
-            "version": "10.49_1"
+            "version": "10.50"
           },
           {
             "licenses": [
@@ -5127,14 +5127,14 @@
               "BSD2CLAUSE"
             ],
             "name": "pkg",
-            "version": "2.9.4"
+            "version": "2.10.0"
           },
           {
             "licenses": [
               "BSD2CLAUSE"
             ],
             "name": "pkg-slim",
-            "version": "0.1.3"
+            "version": "0.1.5"
           },
           {
             "licenses": [
@@ -5324,7 +5324,7 @@
               "LGPL21"
             ],
             "name": "vips",
-            "version": "8.19.0_1"
+            "version": "8.19.0_2"
           },
           {
             "licenses": [
